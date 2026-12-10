@@ -38,15 +38,27 @@ v1/
   gerador/
     gerar.py            gera imagens e folhas a partir do conjunto.json
     exemplo/            scripts que criaram as peças e folhas do exemplo
+v2/
+  gerador/
+    gerar.py            recebe a montagem STEP (ou STL) e faz tudo sozinho
+    medir.py            mede peças: C × L × A, furos, raios
+  exemplo/              montagem STEP e STL de teste + tudo que foi gerado deles
+  conjuntos/            (coloque aqui os STEP dos conjuntos reais)
 ```
 
 Versões: cada versão nova vai numa pasta nova (`v1/`, `v2/`…), tudo no branch `main`.
 
-## Como adicionar um conjunto
+## Como adicionar um conjunto (v2, automático)
 
-1. Crie a pasta `v1/conjuntos/CA-0X_nome/` com a subpasta `step/`.
-2. No Fusion 360, exporte cada peça como STEP **na posição de montagem** (Arquivo → Exportar → STEP). Peças repetidas (parafusos) podem ser exportadas uma vez só.
-3. Copie o `conjunto.json` do CA-01 e edite: códigos, nomes, materiais, `posicoes` (onde cada cópia fica, em mm) e `explodir` (para onde a peça vai na vista explodida, em mm).
-4. Rode o gerador (ver [v1/gerador](v1/gerador)).
-5. Faça as folhas detalhadas das peças no CAD e salve em `folhas/` com o código no nome.
-6. Atualize a tabela de conjuntos acima e o documento.
+1. No Fusion 360, dê nome aos componentes (ex.: `Suporte da webcam`, `Parafuso M3x8`) e exporte a montagem inteira em STEP.
+2. Coloque o arquivo em `v2/conjuntos/` e rode:
+   ```
+   cd v2/gerador
+   python gerar.py ../conjuntos/CA-02_suporte-webcam.step --codigo CA-02 --titulo "Suporte da webcam"
+   ```
+3. Confira o `conjunto.json` que ele criou (material, feita/comprada) e rode de novo se mudar algo.
+4. Atualize a tabela de conjuntos acima e o documento.
+
+Detalhes, limites e STEP × STL: [v2/gerador](v2/gerador).
+
+A `v1/` é a versão anterior (o `conjunto.json` era escrito à mão). Fica guardada como histórico.
