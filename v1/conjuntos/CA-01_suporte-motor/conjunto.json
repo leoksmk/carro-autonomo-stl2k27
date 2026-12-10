@@ -1,0 +1,38 @@
+{
+  "codigo": "CA-01-000",
+  "titulo": "Conjunto suporte do motor",
+  "projeto": "CARRO AUTÔNOMO – PROTÓTIPO",
+  "autor": "Leonardo K. S. Miwa",
+  "data": "10/12/2026",
+  "rev": "01",
+  "pecas": [
+    {
+      "item": 1, "codigo": "CA-01-001", "descricao": "Suporte do motor",
+      "arquivo": "step/CA-01-001_suporte.step", "material": "PETG", "tipo": "feita",
+      "cor": "#3b82c4", "posicoes": [[0, 0, 0]], "explodir": [0, 0, 0],
+      "notas": ["Impressão 3D FDM, camada 0,2 mm, 4 paredes, 40% de preenchimento.",
+                "Topo do berço 0,5 mm abaixo do eixo do motor (aperto)."]
+    },
+    {
+      "item": 2, "codigo": "CA-01-002", "descricao": "Abraçadeira do motor",
+      "arquivo": "step/CA-01-002_abracadeira.step", "material": "PETG", "tipo": "feita",
+      "cor": "#e08a2c", "posicoes": [[0, 0, 0]], "explodir": [0, 0, 48],
+      "notas": ["Impressão 3D FDM com as abas apoiadas na mesa."]
+    },
+    {
+      "item": 3, "codigo": "–", "descricao": "Motor DC Ø20×25",
+      "arquivo": "step/motor-dc-20x25.step", "material": "–", "tipo": "comprada",
+      "cor": "#a7adb4", "posicoes": [[0, 0, 0]], "explodir": [0, 0, 26]
+    },
+    {
+      "item": 4, "codigo": "–", "descricao": "Parafuso Allen M3×8",
+      "arquivo": "step/parafuso-M3x8.step", "material": "ISO 4762 – 8.8", "tipo": "comprada",
+      "cor": "#3a3a3a", "posicoes": [[0, 16, 17.5], [0, -16, 17.5]], "explodir": [0, 0, 66]
+    },
+    {
+      "item": 5, "codigo": "–", "descricao": "Parafuso Allen M3×10 + porca M3",
+      "arquivo": "step/parafuso-M3x10.step", "material": "ISO 4762 / ISO 4032 – 8.8", "tipo": "comprada",
+      "cor": "#3a3a3a", "posicoes": [[23, 0, 3], [-23, 0, 3]], "explodir": [0, 0, 20]
+    }
+  ]
+}
