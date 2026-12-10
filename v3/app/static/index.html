@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação CAD</title>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<aside id="lateral">
+  <div class="marca">Documentação CAD<small>Carro autônomo</small></div>
+  <button id="btNovo" class="primario">+ Novo conjunto</button>
+  <ul id="listaConjuntos"></ul>
+  <div class="bloco">
+    <div class="rotulo">Documento</div>
+    <a class="botao" href="/api/documentacao.html" target="_blank">Abrir / imprimir em PDF</a>
+    <a class="botao" href="/api/documentacao.docx">Baixar Word (.docx)</a>
+  </div>
+  <div class="bloco">
+    <div class="rotulo">GitHub</div>
+    <label class="linha"><input type="checkbox" id="gitAuto"> Salvar sozinho a cada mudança</label>
+    <button id="btGit">Salvar no GitHub agora</button>
+    <div id="gitStatus" class="mudo"></div>
+  </div>
+</aside>
+
+<main id="principal">
+  <div id="vazio" class="vazio">
+    <h1>Nenhum conjunto aberto</h1>
+    <p>Clique em <b>+ Novo conjunto</b> e mande a montagem em STEP (exportada do Fusion 360 ou SolidWorks).</p>
+  </div>
+
+  <div id="conjunto" hidden>
+    <header class="topo">
+      <div>
+        <div class="codigo" id="cCodigo"></div>
+        <h1 id="cTitulo"></h1>
+        <div class="mudo" id="cInfo"></div>
+      </div>
+      <div class="acoes">
+        <button id="btAtualizar">Subir nova versão do arquivo</button>
+        <button id="btSalvar" class="primario">Salvar e gerar folhas</button>
+      </div>
+    </header>
+    <nav class="abas">
+      <button data-aba="aba3d" class="ativa">3D</button>
+      <button data-aba="abaPecas">Peças e cotas</button>
+      <button data-aba="abaMontagem">Montagem e cabos</button>
+      <button data-aba="abaFolhas">Folhas e imagens</button>
+      <button data-aba="abaMedidas">Medidas</button>
+      <button data-aba="abaRevisoes">Revisões</button>
+    </nav>
+
+    <section id="aba3d" class="aba">
+      <div class="visor">
+        <div id="canvas3d"></div>
+        <div class="painel3d">
+          <div class="rotulo">Vista explodida</div>
+          <input type="range" id="explodir" min="0" max="1" step="0.01" value="0">
+          <div class="rotulo">Corte (seção)</div>
+          <label class="linha"><input type="checkbox" id="corteOn"> Ligar corte</label>
+          <div class="linha">
+            <label><input type="radio" name="corteEixo" value="x"> X</label>
+            <label><input type="radio" name="corteEixo" value="y" checked> Y</label>
+            <label><input type="radio" name="corteEixo" value="z"> Z</label>
+            <label><input type="checkbox" id="corteInv"> inverter</label>
+          </div>
+          <input type="range" id="cortePos" min="0" max="1" step="0.002" value="0.5">
+          <div class="rotulo">Peças</div>
+          <div id="listaVisiveis"></div>
+          <div class="rotulo">Interferência</div>
+          <button id="btInterf">Verificar interferência</button>
+          <div id="resInterf" class="mudo"></div>
+          <div class="rotulo">Câmera</div>
+          <div class="linha">
+            <button data-vista="iso">Iso</button><button data-vista="frente">Frente</button>
+            <button data-vista="cima">Cima</button><button data-vista="lado">Lado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="abaPecas" class="aba" hidden>
+      <p class="mudo">Marque as cotas que devem aparecer na folha e escreva a tolerância (ex.: ±0,1 ou +0,1/0). As outras medidas continuam na tabela de furos.</p>
+      <div id="listaPecas"></div>
+    </section>
+
+    <section id="abaMontagem" class="aba" hidden>
+      <div class="grade2">
+        <label>Função<textarea id="mFuncao" rows="2"></textarea></label>
+        <label>Onde fica no carro<input id="mOnde"></label>
+        <label>Situação
+          <select id="mSituacao"><option>A fazer</option><option>Projeto</option><option>Impresso</option><option>Testado no carro</option></select>
+        </label>
+        <label>Título do conjunto<input id="mTitulo"></label>
+      </div>
+      <label>Ordem de montagem (um passo por linha)<textarea id="mOrdem" rows="6"></textarea></label>
+      <div class="rotulo">Cabos</div>
+      <table class="tab"><thead><tr><th>Cabo</th><th>Sai de</th><th>Vai até</th><th>Como passa / prende</th><th></th></tr></thead>
+        <tbody id="mCabos"></tbody></table>
+      <button id="btCabo">+ Cabo</button>
+      <label>Observações<textarea id="mObs" rows="3"></textarea></label>
+    </section>
+
+    <section id="abaFolhas" class="aba" hidden>
+      <div class="rotulo">Folhas de desenho</div>
+      <div id="gradeFolhas" class="grade-folhas"></div>
+      <div class="rotulo">Imagens</div>
+      <div id="gradeImagens" class="grade-imagens"></div>
+    </section>
+
+    <section id="abaMedidas" class="aba" hidden><div id="medidas"></div></section>
+
+    <section id="abaRevisoes" class="aba" hidden>
+      <table class="tab"><thead><tr><th>Rev.</th><th>Data</th><th>O que mudou</th></tr></thead><tbody id="revisoes"></tbody></table>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlgNovo">
+  <form method="dialog" id="formNovo">
+    <h2>Novo conjunto</h2>
+    <label>Código do conjunto<input name="codigo" placeholder="CA-02" required pattern="[A-Za-z]{2,4}-[0-9]{2}"></label>
+    <label>Nome<input name="titulo" placeholder="Suporte da webcam" required></label>
+    <label>Montagem (STEP) ou peça (STL)<input type="file" name="arquivo" accept=".step,.stp,.stl" required></label>
+    <p class="mudo">Dê nome aos componentes no CAD antes de exportar: o app usa os nomes para separar e contar as peças.</p>
+    <div class="acoes"><button value="cancel" formnovalidate>Cancelar</button><button id="btCriar" class="primario" value="ok">Criar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgArquivo">
+  <form method="dialog" id="formArquivo">
+    <h2>Nova versão do arquivo</h2>
+    <label>Arquivo (STEP ou STL)<input type="file" name="arquivo" accept=".step,.stp,.stl" required></label>
+    <label>O que mudou<input name="mudanca" placeholder="Ex.: parede do suporte de 2 para 3 mm"></label>
+    <p class="mudo">Os dados que você já preencheu (códigos, material, cotas) são mantidos pelas peças de mesmo nome.</p>
+    <div class="acoes"><button value="cancel" formnovalidate>Cancelar</button><button class="primario" value="ok">Enviar</button></div>
+  </form>
+</dialog>
+
+<div id="ocupado" hidden><div class="caixa"><div class="giro"></div><div id="ocupadoTxt">Gerando…</div></div></div>
+<div id="aviso" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -48,7 +48,11 @@ v2/
 
 Versões: cada versão nova vai numa pasta nova (`v1/`, `v2/`…), tudo no branch `main`.
 
-## Como adicionar um conjunto (v2, automático)
+## App (v3) – jeito recomendado
+
+Dois cliques em [`v3/iniciar.bat`](v3) abrem o app no navegador. Nele você sobe a montagem, vê em 3D (com corte e verificação de interferência), escolhe as cotas e tolerâncias, preenche montagem e cabos, e baixa o documento em PDF ou Word. Tudo fica salvo no PC e vai para este repositório. Detalhes: [v3/README.md](v3/README.md).
+
+## Como adicionar um conjunto pela linha de comando (v2)
 
 1. No Fusion 360, dê nome aos componentes (ex.: `Suporte da webcam`, `Parafuso M3x8`) e exporte a montagem inteira em STEP.
 2. Coloque o arquivo em `v2/conjuntos/` e rode:
@@ -61,4 +65,4 @@ Versões: cada versão nova vai numa pasta nova (`v1/`, `v2/`…), tudo no branc
 
 Detalhes, limites e STEP × STL: [v2/gerador](v2/gerador).
 
-A `v1/` é a versão anterior (o `conjunto.json` era escrito à mão). Fica guardada como histórico.
+A `v1/` e a `v2/` são versões anteriores, guardadas como histórico.

@@ -1,0 +1,138 @@
+{
+  "codigo": "CA-01-000",
+  "titulo": "Conjunto suporte do motor",
+  "projeto": "CARRO AUTÔNOMO – PROTÓTIPO",
+  "autor": "Leonardo K. S. Miwa",
+  "data": "10/12/2026",
+  "rev": "01",
+  "funcao": "",
+  "onde": "",
+  "situacao": "Projeto",
+  "ordem": [],
+  "cabos": [],
+  "observacoes": "",
+  "revisoes": [],
+  "pecas": [
+    {
+      "nome": "Suporte do motor",
+      "item": 1,
+      "codigo": "CA-01-001",
+      "descricao": "Suporte do motor",
+      "tipo": "feita",
+      "material": "PETG",
+      "processo": "Impressão 3D FDM, camada 0,2 mm, 4 paredes, 40% de preenchimento.",
+      "detalhe": "",
+      "cor": "#3b82c4",
+      "explodir": [
+        0,
+        0,
+        0.0
+      ],
+      "notas": [],
+      "cotas": {
+        "F2": {
+          "on": true,
+          "tol": ""
+        },
+        "F2pos": {
+          "tol": "±0,2"
+        },
+        "F4": {
+          "on": true,
+          "tol": ""
+        },
+        "F4pos": {
+          "tol": "±0,1"
+        },
+        "R1": {
+          "on": true,
+          "tol": "+0,1/0"
+        },
+        "R2": {
+          "on": true,
+          "tol": ""
+        },
+        "C": {
+          "tol": "±0,2"
+        }
+      },
+      "qtd": 1
+    },
+    {
+      "nome": "Motor DC 20x25",
+      "item": 2,
+      "codigo": "–",
+      "descricao": "Motor DC 20x25",
+      "tipo": "comprada",
+      "material": "–",
+      "processo": "",
+      "detalhe": "",
+      "cor": "#a7adb4",
+      "explodir": [
+        0,
+        0,
+        23.0
+      ],
+      "notas": [],
+      "cotas": {},
+      "qtd": 1
+    },
+    {
+      "nome": "Abracadeira do motor",
+      "item": 3,
+      "codigo": "CA-01-002",
+      "descricao": "Abracadeira do motor",
+      "tipo": "feita",
+      "material": "PLA",
+      "processo": "",
+      "detalhe": "",
+      "cor": "#e08a2c",
+      "explodir": [
+        0,
+        0,
+        46.0
+      ],
+      "notas": [],
+      "cotas": {},
+      "qtd": 1
+    },
+    {
+      "nome": "Parafuso M3x10",
+      "item": 4,
+      "codigo": "–",
+      "descricao": "Parafuso M3x10",
+      "tipo": "comprada",
+      "material": "–",
+      "processo": "",
+      "detalhe": "",
+      "cor": "#3a3a3a",
+      "explodir": [
+        0,
+        0,
+        23.0
+      ],
+      "notas": [],
+      "cotas": {},
+      "qtd": 2
+    },
+    {
+      "nome": "Parafuso M3x8",
+      "item": 5,
+      "codigo": "–",
+      "descricao": "Parafuso M3x8",
+      "tipo": "comprada",
+      "material": "–",
+      "processo": "",
+      "detalhe": "",
+      "cor": "#3a3a3a",
+      "explodir": [
+        0,
+        0,
+        69.0
+      ],
+      "notas": [],
+      "cotas": {},
+      "qtd": 2
+    }
+  ]
+}

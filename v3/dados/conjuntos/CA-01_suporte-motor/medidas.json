@@ -1,0 +1,161 @@
+{
+  "Suporte do motor": {
+    "totais": {
+      "C": 56.0,
+      "L": 40.0,
+      "A": 14.5
+    },
+    "massa": 18.43,
+    "furos": [
+      {
+        "id": "F1",
+        "d": 3.2,
+        "eixo": "Z",
+        "pos": [
+          5.0,
+          20.0,
+          3.0
+        ],
+        "prof": 3.0,
+        "passante": true
+      },
+      {
+        "id": "F2",
+        "d": 3.2,
+        "eixo": "Z",
+        "pos": [
+          51.0,
+          20.0,
+          3.0
+        ],
+        "prof": 3.0,
+        "passante": true
+      },
+      {
+        "id": "F3",
+        "d": 2.5,
+        "eixo": "Z",
+        "pos": [
+          28.0,
+          4.0,
+          14.5
+        ],
+        "prof": 9.5,
+        "passante": false
+      },
+      {
+        "id": "F4",
+        "d": 2.5,
+        "eixo": "Z",
+        "pos": [
+          28.0,
+          36.0,
+          14.5
+        ],
+        "prof": 9.5,
+        "passante": false
+      }
+    ],
+    "raios": [
+      {
+        "id": "R1",
+        "r": 10.2,
+        "tipo": "interno",
+        "eixo": "X",
+        "n": 1
+      },
+      {
+        "id": "R2",
+        "r": 4.0,
+        "tipo": "externo",
+        "eixo": "Z",
+        "n": 4
+      }
+    ],
+    "pinos": []
+  },
+  "Motor DC 20x25": {
+    "totais": {
+      "C": 33.0,
+      "L": 20.0,
+      "A": 20.0
+    },
+    "massa": null,
+    "furos": [],
+    "raios": [],
+    "pinos": []
+  },
+  "Abracadeira do motor": {
+    "totais": {
+      "C": 10.0,
+      "L": 40.0,
+      "A": 12.5
+    },
+    "massa": 1.44,
+    "furos": [
+      {
+        "id": "F1",
+        "d": 3.2,
+        "eixo": "Z",
+        "pos": [
+          5.0,
+          4.0,
+          2.5
+        ],
+        "prof": 2.5,
+        "passante": true
+      },
+      {
+        "id": "F2",
+        "d": 3.2,
+        "eixo": "Z",
+        "pos": [
+          5.0,
+          36.0,
+          2.5
+        ],
+        "prof": 2.5,
+        "passante": true
+      }
+    ],
+    "raios": [
+      {
+        "id": "R1",
+        "r": 12.5,
+        "tipo": "externo",
+        "eixo": "X",
+        "n": 1
+      },
+      {
+        "id": "R2",
+        "r": 10.2,
+        "tipo": "interno",
+        "eixo": "X",
+        "n": 1
+      }
+    ],
+    "pinos": []
+  },
+  "Parafuso M3x10": {
+    "totais": {
+      "C": 5.5,
+      "L": 5.5,
+      "A": 13.0
+    },
+    "massa": null,
+    "furos": [],
+    "raios": [],
+    "pinos": []
+  },
+  "Parafuso M3x8": {
+    "totais": {
+      "C": 5.5,
+      "L": 5.5,
+      "A": 11.0
+    },
+    "massa": null,
+    "furos": [],
+    "raios": [],
+    "pinos": []
+  }
+}
